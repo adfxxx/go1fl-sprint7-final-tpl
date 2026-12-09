@@ -91,12 +91,15 @@ func TestCafeSearch(t *testing.T) {
 		body := rr.Body.String()
 		cafes := strings.Split(body, ",")
 		got := 0
-		for _, cafe := range cafes {
-			assert.True(t, strings.Contains(strings.ToLower(cafe), strings.ToLower(i.search)))
-			if len(cafe) != 0 {
-				got++
+		if body != "" {
+			for _, cafe := range cafes {
+				assert.True(t, strings.Contains(strings.ToLower(cafe), strings.ToLower(i.search)))
+				if len(cafe) != 0 {
+					got++
+				}
 			}
 		}
+
 		assert.Equal(t, i.wantCount, got)
 	}
 }
